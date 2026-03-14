@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokéCRUD Pro</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel para compilar JSX en el navegador -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <!-- App Logic -->
+    <script type="text/babel" src="app.jsx"></script>
+
+    <!-- Script de fallback en caso de abrir como archivo local sin servidor (CORS error) -->
+    <script>
+        setTimeout(() => {
+            if (document.getElementById('root').innerHTML === "") {
+                document.getElementById('root').innerHTML = `
+                    <div style="color: white; padding: 2rem; max-width: 600px; margin: 0 auto; text-align: center; font-family: 'Outfit', sans-serif;">
+                        <i class="fa-solid fa-triangle-exclamation" style="font-size: 3rem; color: #f43f5e; margin-bottom: 1rem;"></i>
+                        <h2>Advertencia de CORS</h2>
+                        <p style="margin-top: 1rem; color: #94a3b8;">Estás abriendo el archivo HTML directamente desde el sistema de archivos (file://).</p>
+                        <p style="margin-top: 0.5rem; color: #94a3b8;">Por razones de seguridad del navegador, Babel no puede leer el archivo externo <strong>app.jsx</strong>.</p>
+                        <div style="background: rgba(255,255,255,0.1); padding: 1rem; border-radius: 8px; margin-top: 1.5rem; text-align: left;">
+                            <strong>Solución:</strong> Utiliza un pequeño servidor local.<br/><br/>
+                            1. Usa la extensión <strong>Live Server</strong> en VS Code y haz clic en "Go Live".<br/>
+                            2. O usar Python en la terminal: <code>python -m http.server</code><br/>
+                            3. O usar npx: <code>npx serve</code>
+                        </div>
+                    </div>
+                `;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
